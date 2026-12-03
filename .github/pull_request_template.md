@@ -1,6 +1,5 @@
-***
 ## Description
-***
+
 ## Type of Change
 - [ ] feat – A new feature or functionality.
 - [ ] fix – A bug fix that corrects unintended behavior.
@@ -10,6 +9,3 @@
 - [ ] pipeline – A change to the CI/CD workflow or release process.
 - [ ] tests – An addition or correction to existing tests.
 - [ ] other – Please describe:
-***
-## Related Issues
-***
