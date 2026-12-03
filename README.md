@@ -36,20 +36,19 @@ Add the following to the `_Imports.razor`
 @using BlazorSitemapper.Sitemap
 ```
 
-Once that is done, you should be able to navigate to `[your-domain]/sitemap.xml` and see a generated xml file with all pages you've annoted.
+Visit `/sitemap.xml` to see the pages you've opted in.
 
 ## Annotate your pages
 
-Use `[SitemapUrl]` on a page in the app's main assembly to include its single static `@page` route.
+Add `[SitemapUrl]` without arguments to opt in a page in the app's main assembly. 
+
+If exactly one of its routes has no parameters, the sitemap uses that `@page` path.
 
 ```razor
 @page "/about"
 @attribute [SitemapUrl]
 ```
 
-Supply an explicit URL to choose between multiple static routes, provide a concrete URL for a parameterized route, or set custom sitemap metadata.
+This adds `/about` with `ChangeFreq.Daily` and priority `0.5`.
 
-```razor
-@page "/register"
-@attribute [SitemapUrl("/register", changeFreq: ChangeFreq.Daily, priority: 1.0)]
-```
+Use an explicit annotation such as `[SitemapUrl("/posts/getting-started", priority: 1.0)]` to choose among multiple static routes, supply a concrete path for a parameterized route, or customize metadata.
