@@ -4,7 +4,7 @@ name: Publish NuGet Package
 on:
   push:
     branches:
-      - main
+      - master
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
@@ -63,27 +63,37 @@ jobs:
 
   #---------------------------------------------------------------------
   # Job 3: Publish to NuGet.org and Finalize the Release
-  # This is the final job. It publishes the package to NuGet and then
-  # makes the GitHub release public.
+  # Get a short-lived NuGet API key through GitHub OIDC and push the package.
+  # Publish the draft GitHub release after the NuGet push succeeds.
   #---------------------------------------------------------------------
   publish-nuget:
     runs-on: ubuntu-latest
-    needs: create-github-release # This job depends on the 'create-github-release' job
+    needs: create-github-release
     permissions:
       contents: write
+      id-token: write
     steps:
-      # Download the .nupkg artifact again for publishing
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
           name: nupkg
 
-      - name: Push to NuGet
-        run: dotnet nuget push "*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source "https://api.nuget.org/v3/index.json"
+      - name: Log in to NuGet
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: tony.palmer
 
-      # After a successful push, find the draft release and publish it
+      - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+        run: >
+          dotnet nuget push "*.nupkg"
+          --api-key "$NUGET_API_KEY"
+          --source https://api.nuget.org/v3/index.json
+
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }} # Ensures we are updating the correct release
-          draft: false # Toggles the draft status to false, making it public
+          tag_name: ${{ github.ref_name }}
+          draft: false
