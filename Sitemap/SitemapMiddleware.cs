@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.Globalization;
+using System.Security;
 using System.Text;
 
 namespace BlazorSitemapper.Sitemap
@@ -61,7 +62,7 @@ namespace BlazorSitemapper.Sitemap
             foreach (var entry in sitemapEntries)
             {
                 sb.AppendLine("  <url>");
-                sb.AppendLine($"    <loc>{entry.Url}</loc>");
+                sb.AppendLine($"    <loc>{SecurityElement.Escape(entry.Url)}</loc>");
                 sb.AppendLine($"    <lastmod>{entry.LastModified:yyyy-MM-ddTHH:mm:ssZ}</lastmod>");
                 sb.AppendLine($"    <changefreq>{entry.ChangeFrequency.ToString().ToLower()}</changefreq>");
                 sb.AppendLine($"    <priority>{entry.Priority.ToString("F1", CultureInfo.InvariantCulture)}</priority>");

@@ -10,8 +10,19 @@
     {
         public ChangeFreq ChangeFreq { get; }
         public double Priority { get; }
+        /// <summary>
+        /// Gets the explicit URL, or an empty string when the URL is inferred from the component's route.
+        /// </summary>
         public string Url { get; }
+        internal bool InferUrlFromRoute { get; }
 
+        /// <summary>
+        /// Includes the component's single static route in the sitemap using the default metadata.
+        /// </summary>
+        public SitemapUrlAttribute() : this(string.Empty)
+        {
+            InferUrlFromRoute = true;
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SitemapUrlAttribute"/> class.
