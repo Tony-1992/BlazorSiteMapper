@@ -38,7 +38,17 @@ Add the following to the `_Imports.razor`
 
 Visit `/sitemap.xml` to see the pages you've opted in.
 
-## Annotate your pages
+# Requirements
+
+BlazorSiteMapper 2.0 requires .NET 10 or later. 
+
+Install it in the ASP.NET Core server project that serves `/sitemap.xml`. 
+
+The sitemap discovers annotated pages in that project's entry assembly.
+
+For .NET 8 or .NET 9, install version 1.1.1 and use an explicit URL annotation such as `[SitemapUrl("/about")]`.
+
+# Annotate your pages
 
 Add `[SitemapUrl]` without arguments to opt in a page in the app's main assembly. 
 
