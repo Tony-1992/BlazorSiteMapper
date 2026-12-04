@@ -3,8 +3,6 @@ name: Publish NuGet Package
 # Run on pushes to main with a version tag (e.g., v1.2.3)
 on:
   push:
-    branches:
-      - master
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
